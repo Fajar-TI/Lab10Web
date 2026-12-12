@@ -8,7 +8,7 @@ class Database
     protected $conn;
 
     private static $schema = [
-        "users"    => ["nama", "email"],
+        "users"    => ["nama", "email", "password_hash", "role"],
         "kategori" => ["nama"],
         "artikel"  => ["judul", "isi", "id_kategori", "status", "tag"],
     ];
@@ -120,15 +120,46 @@ class Database
         return $stmt->affected_rows > 0;
     }
 
-    // Method khusus tabel users (sesuai contoh modul)
+    // ---------- Method khusus tabel users ----------
     public function getAllUsers()
     {
-        return $this->fetchAll("SELECT id, nama, email FROM users");
+        // password_hash sengaja tidak ikut diambil.
+        return $this->fetchAll("SELECT id, nama, email, role FROM users ORDER BY id");
     }
 
-    public function insertUser($nama, $email)
+    /** Praktikum 11: mencari pengguna berdasarkan email (untuk login dan cek duplikasi). */
+    public function findUserByEmail($email)
     {
-        return $this->insert("users", ["nama" => $nama, "email" => $email]);
+        $stmt = $this->conn->prepare(
+            "SELECT id, nama, email, password_hash, role
+             FROM users WHERE email = ? LIMIT 1"
+        );
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc() ?: null;
+    }
+
+    /** Praktikum 11: registrasi publik. Role selalu "user", tidak bisa dipilih dari form. */
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";
+        $stmt = $this->conn->prepare(
+            "INSERT INTO users (nama, email, password_hash, role)
+             VALUES (?, ?, ?, ?)"
+        );
+        $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
+        return $stmt->execute();
+    }
+
+    /**
+     * Dipertahankan dari Praktikum 10. Kolom password_hash kini wajib, sehingga
+     * jika password tidak diberikan dibuat hash acak (akun tidak bisa dipakai login).
+     */
+    public function insertUser($nama, $email, $password = null)
+    {
+        $password = $password ?? bin2hex(random_bytes(16));
+        return $this->registerUser($nama, $email, password_hash($password, PASSWORD_DEFAULT));
     }
 
     public function deleteUser($id)
