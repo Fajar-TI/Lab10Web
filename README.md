@@ -1,9 +1,6 @@
 # Lab10Web
 Tugas Post Test Praktikum 10
 
-# Lab10Web
-Tugas post test praktikum 10
-
 # Lab10Web - PHP OOP dan Framework Modular
 
 | | |
@@ -54,6 +51,15 @@ Aplikasi CRUD **Artikel** dan **Kategori** yang dibangun dengan PHP OOP dan stru
    ];
    ```
 3. Jika nama folder bukan `lab10_php_oop`, ubah `base_url` di `config.php` dan `RewriteBase` di `.htaccess`.
+   
+4. Salin project ke docroot dengan nama folder `lab10_php_oop`.
+   
+5. Jalankan Apache dan MySQL; pastikan `AllowOverride All`.
+   
+6. Database baru: impor `database.sql`.
+    
+   Database Praktikum 10 yang sudah ada: jalankan `migrasi_praktikum11.sql`.
+7. Sesuaikan `config.php` (`host`, `username`, `password`, `db_name`, `base_url`) dan `RewriteBase` di `.htaccess` bila nama folder berbeda.
 
 ## Struktur Folder
 ```
