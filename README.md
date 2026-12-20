@@ -1,5 +1,5 @@
 # Lab10Web
-Tugas Post Test Praktikum 10
+Tugas Post Test Praktikum 10, 11, 12
 
 # Lab10Web - PHP OOP dan Framework Modular
 
@@ -125,6 +125,12 @@ Halaman latihan (tanpa routing) dapat dibuka dari `/lab10_php_oop/latihan/`.
 | Koneksi database gagal | Periksa `config.php`, pastikan MySQL berjalan dan `database.sql` sudah diimpor |
 | Input dengan tanda kutip merusak query | Semua operasi database memakai prepared statement |
 | Redirect gagal karena sudah ada output | Gunakan output buffering (`ob_start()`) pada front controller |
+| MySQL di XAMPP tidak mau Start ("MySQL shutdown unexpectedly") | File data InnoDB rusak setelah XAMPP/komputer mati tidak normal; di `mysql_error.log` muncul "log sequence number is in the future" | Membaca `mysql_error.log` bagian paling bawah, lalu mengganti nama `C:\xampp\mysql\data` menjadi `data_rusak`, menyalin folder `backup` menjadi `data`, dan mengimpor ulang `database.sql` |
+| `api/artikel.php` menampilkan Not Found | Alamat atau lokasi file tidak sesuai dengan folder yang dilayani Apache | Mengecek nama dan susunan folder di `htdocs`, membuka file uji `api/tes.php`, dan membaca `apache/logs/error.log` untuk melihat path yang dicari |
+| Halaman demo menampilkan "Terjadi kesalahan pada aplikasi" | Database `latihan_oop` belum ada setelah MySQL di-reset | Membaca `error.log` Apache untuk pesan aslinya, lalu mengimpor `database.sql` lewat phpMyAdmin |
+
+
+## Kendala dan Langkah Debugging
 
 ## Catatan Keamanan
 - Prepared statement pada seluruh operasi database; nama tabel dan kolom dibatasi whitelist.
