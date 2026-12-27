@@ -38,4 +38,33 @@ class Auth
             exit("403 - Anda tidak memiliki hak akses.");
         }
     }
+
+    // ---------- Praktikum 12: token CSRF untuk request tulis lewat API ----------
+    public static function csrfToken()
+    {
+        if (empty($_SESSION["csrf_token"])) {
+            $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+        }
+        return $_SESSION["csrf_token"];
+    }
+
+    public static function verifyCsrf($token)
+    {
+        $asli = $_SESSION["csrf_token"] ?? "";
+        return $asli !== "" && is_string($token) && hash_equals($asli, $token);
+    }
+
+    // ---------- Praktikum 13: CSRF untuk form web ----------
+    /** Input hidden berisi token CSRF untuk disisipkan ke form POST. */
+    public static function csrfField()
+    {
+        return '<input type="hidden" name="csrf_token" value="'
+            . htmlspecialchars(self::csrfToken(), ENT_QUOTES, "UTF-8") . '">';
+    }
+
+    /** true jika request POST membawa token CSRF yang cocok dengan session. */
+    public static function csrfOk()
+    {
+        return self::verifyCsrf($_POST["csrf_token"] ?? "");
+    }
 }

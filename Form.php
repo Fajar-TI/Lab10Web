@@ -80,6 +80,12 @@ class Form
     public function displayForm()
     {
         echo '<form action="' . $this->e($this->action) . '" method="POST">';
+        foreach ($this->fields as $field) {
+            if ($field["type"] === "hidden") {
+                echo '<input type="hidden" name="' . $this->e($field["name"])
+                    . '" value="' . $this->e($this->nilai($field)) . '">';
+            }
+        }
         echo '<table class="form-table">';
         foreach ($this->fields as $field) {
             $name = $this->e($field["name"]);
@@ -89,10 +95,7 @@ class Form
             $ph   = isset($field["attrs"]["placeholder"])
                 ? ' placeholder="' . $this->e($field["attrs"]["placeholder"]) . '"' : "";
 
-            if ($type === "hidden") {
-                echo '<input type="hidden" name="' . $name . '" value="' . $this->e($cur) . '">';
-                continue;
-            }
+            if ($type === "hidden") continue; // sudah dicetak di atas tabel
 
             echo '<tr><td><label>' . $this->e($field["label"]) . '</label></td><td>';
 
